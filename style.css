@@ -1,25 +1,26 @@
 /* Hussein Khaled - photography portfolio.
-   Deep burgundy ground, gold accents, cream type. Plain CSS, no framework,
-   no build step. Edit the palette in :root, edit the words and photographs
-   in index.html. */
+   Beige ground, burgundy type. Plain CSS, no framework, no build step.
+   Edit the palette in :root, edit the words and photographs in index.html. */
 
 :root {
-    /* burgundy ground, sampled from the cover artwork */
-    --page: #170207;
-    --panel: #24050c;
-    --panel-2: #2c0810;
-    /* gold and cream, sampled from the same artwork */
-    --gold: #c9a26a;
-    --gold-bright: #e0c084;
-    --line: rgba(201, 162, 106, 0.26);
-    --line-soft: rgba(201, 162, 106, 0.13);
-    --cream: #ecdfcd;
-    --cream-2: rgba(236, 223, 205, 0.72);
-    --cream-3: rgba(236, 223, 205, 0.46);
+    /* warm beige, taken from the cover artwork's paper */
+    --page: #f4ece0;
+    --panel: #ece0cd;
+    --panel-2: #e2d3bc;
+    /* burgundy, taken from the same artwork's ground */
+    --ink: #3b0a14;
+    --ink-2: rgba(59, 10, 20, 0.72);
+    --ink-3: rgba(59, 10, 20, 0.48);
+    --line: rgba(59, 10, 20, 0.24);
+    --line-soft: rgba(59, 10, 20, 0.13);
+    --wine: #5a1220;
+    --wine-deep: #400d18;
+    --cream: #f4ece0;
     --font-text: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
     --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
     --pad: clamp(20px, 5vw, 56px);
     --nav-h: 51px;
+    --gap: clamp(12px, 1.8vw, 22px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -32,12 +33,10 @@ html {
 body {
     margin: 0;
     background-color: var(--page);
-    background-image:
-        radial-gradient(1200px 660px at 50% -10%, #3a0b14 0%, rgba(58, 11, 20, 0) 62%),
-        linear-gradient(180deg, #1e030b 0%, #170207 38%, #120106 100%);
-    color: var(--cream);
+    background-image: radial-gradient(900px 520px at 50% -6%, #fbf6ee 0%, rgba(251, 246, 238, 0) 62%);
+    color: var(--ink);
     font-family: var(--font-text);
-    font-weight: 350;
+    font-weight: 400;
     font-size: 15px;
     line-height: 1.7;
     letter-spacing: -0.005em;
@@ -57,10 +56,10 @@ h1 {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(46px, 9.4vw, 92px);
+    font-size: clamp(46px, 9.2vw, 84px);
     line-height: 1;
     letter-spacing: -0.02em;
-    color: var(--cream);
+    color: var(--ink);
 }
 
 .pf-fact {
@@ -69,10 +68,9 @@ h1 {
     gap: clamp(12px, 2vw, 20px);
     margin: clamp(18px, 3vw, 28px) 0 0;
     font-size: 10.5px;
-    font-weight: 400;
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--wine);
 }
 
 .pf-fact::before,
@@ -81,19 +79,19 @@ h1 {
     height: 1px;
     flex: 1 1 auto;
     min-width: 0;
-    background: linear-gradient(90deg, rgba(201, 162, 106, 0), var(--line));
+    background: linear-gradient(90deg, rgba(90, 18, 32, 0), var(--line));
 }
 
-.pf-fact::after { background: linear-gradient(270deg, rgba(201, 162, 106, 0), var(--line)); }
+.pf-fact::after { background: linear-gradient(270deg, rgba(90, 18, 32, 0), var(--line)); }
 
 .pf-intro {
-    margin: clamp(24px, 3.6vw, 32px) 0 0;
+    margin: clamp(20px, 2.8vw, 26px) 0 0;
     max-width: 58ch;
-    color: var(--cream-2);
+    color: var(--ink-2);
 }
 
 .pf-quote {
-    margin: clamp(40px, 5.6vw, 60px) 0 0;
+    margin: clamp(32px, 4.2vw, 46px) 0 0;
     padding: 0;
     border: 0;
 }
@@ -104,40 +102,40 @@ h1 {
     width: 54px;
     height: 1px;
     margin-bottom: clamp(18px, 2.4vw, 24px);
-    background: var(--gold);
-    opacity: 0.75;
+    background: var(--wine);
+    opacity: 0.8;
 }
 
 .pf-quote p {
     margin: 0;
+    max-width: 19em;
     font-family: var(--font-display);
     font-style: italic;
     font-weight: 400;
-    font-size: clamp(23px, 3.5vw, 33px);
+    font-size: clamp(23px, 3.4vw, 32px);
     line-height: 1.34;
-    max-width: 19em;
     letter-spacing: -0.01em;
-    color: var(--gold);
+    color: var(--wine);
 }
 
 .pf-avail {
-    margin: clamp(32px, 4.4vw, 46px) 0 0;
+    margin: clamp(24px, 3.2vw, 34px) 0 0;
     max-width: 58ch;
 }
 
-.pf-avail p { margin: 0; color: var(--cream-2); }
+.pf-avail p { margin: 0; color: var(--ink-2); }
 
-/* ---------- section navigation ---------- */
+/* ---------- the menu ---------- */
 
 .pf-nav {
     position: sticky;
     top: 0;
     z-index: 30;
-    margin: clamp(42px, 6vw, 66px) calc(var(--pad) * -1) 0;
+    margin: clamp(28px, 4vw, 44px) calc(var(--pad) * -1) 0;
     padding: 0 var(--pad);
-    background: rgba(19, 2, 7, 0.9);
-    -webkit-backdrop-filter: blur(16px) saturate(1.05);
-    backdrop-filter: blur(16px) saturate(1.05);
+    background: rgba(244, 236, 224, 0.92);
+    -webkit-backdrop-filter: blur(14px) saturate(1.05);
+    backdrop-filter: blur(14px) saturate(1.05);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
 }
@@ -160,127 +158,228 @@ h1 {
     font-size: 10.5px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--cream-2);
+    color: var(--ink-2);
     text-decoration: none;
     white-space: nowrap;
     border-bottom: 1px solid transparent;
     transition: color 0.25s ease, border-color 0.25s ease;
 }
 
-.pf-nav a:hover { color: var(--cream); }
+.pf-nav a:hover { color: var(--ink); }
 
 .pf-nav a[aria-current] {
-    color: var(--gold-bright);
-    border-bottom-color: var(--gold);
+    color: var(--wine);
+    border-bottom-color: var(--wine);
 }
 
 .pf-nav a:focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--wine);
     outline-offset: -3px;
 }
 
-/* ---------- series ---------- */
+/* ---------- the eight tiles ---------- */
+
+.pf-index {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(10px, 1.4vw, 16px);
+    margin-top: clamp(24px, 3.4vw, 40px);
+}
 
 .pf-group {
-    margin-top: clamp(72px, 10vw, 118px);
-    padding-top: clamp(26px, 4vw, 40px);
-    border-top: 1px solid var(--line-soft);
-    scroll-margin-top: calc(var(--nav-h) + 26px);
+    border: 1px solid var(--line);
+    background: var(--panel);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    scroll-margin-top: calc(var(--nav-h) + 20px);
 }
 
-.pf-eyebrow {
-    margin: 0 0 clamp(12px, 1.6vw, 16px);
-    font-size: 10.5px;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    color: var(--gold);
+.pf-group[open] {
+    grid-column: 1 / -1;
+    background: transparent;
+    border-color: var(--line);
 }
 
-h2 {
-    margin: 0;
+.pf-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    padding: clamp(20px, 2.6vw, 30px) 16px;
+    min-height: clamp(148px, 15vw, 194px);
+    list-style: none;
+    cursor: pointer;
+    color: var(--wine);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.pf-tile::-webkit-details-marker { display: none; }
+
+.pf-tile:focus-visible {
+    outline: 2px solid var(--wine);
+    outline-offset: -3px;
+}
+
+.pf-tile-icon {
+    display: block;
+    width: clamp(34px, 3.4vw, 44px);
+}
+
+.pf-tile-icon svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pf-tile-num {
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    color: var(--ink-3);
+}
+
+.pf-tile-num:empty { display: none; }
+
+.pf-tile-name {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(30px, 4.6vw, 46px);
-    line-height: 1.06;
-    letter-spacing: -0.015em;
+    font-size: clamp(18px, 2.1vw, 22px);
+    line-height: 1.1;
+    color: var(--ink);
+}
+
+.pf-tile-mark {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    width: 11px;
+    height: 11px;
+    color: var(--ink-3);
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s ease;
+}
+
+.pf-tile-mark::before,
+.pf-tile-mark::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+}
+
+.pf-tile-mark::before { left: 0; top: 5px; width: 11px; height: 1px; }
+.pf-tile-mark::after { top: 0; left: 5px; width: 1px; height: 11px; }
+
+@media (hover: hover) {
+    .pf-group:not([open]) > .pf-tile:hover { background: var(--panel-2); }
+}
+
+/* the tile becomes a header once its series is open */
+.pf-group[open] > .pf-tile {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    min-height: 0;
+    padding: 15px clamp(16px, 2vw, 22px);
+    background: var(--wine-deep);
     color: var(--cream);
 }
 
-.pf-note {
-    margin: 14px 0 0;
-    max-width: 52ch;
-    font-size: 14px;
-    color: var(--cream-2);
+.pf-group[open] > .pf-tile .pf-tile-icon { width: 26px; }
+.pf-group[open] > .pf-tile .pf-tile-name { color: var(--cream); font-size: clamp(19px, 2vw, 22px); }
+.pf-group[open] > .pf-tile .pf-tile-num { color: rgba(244, 236, 224, 0.55); }
+
+.pf-group[open] > .pf-tile .pf-tile-mark {
+    top: 50%;
+    color: rgba(244, 236, 224, 0.75);
+    transform: translateY(-50%) rotate(45deg);
 }
 
-/* Two columns that flow like a gallery wall. A series that sets rows="true"
-   still pairs the photographs, now as cards. */
+/* ---------- what a tile opens ---------- */
+
+.pf-body {
+    padding: clamp(20px, 2.6vw, 30px) clamp(14px, 2.2vw, 26px) clamp(22px, 3vw, 34px);
+}
+
+.pf-lead {
+    margin: 0 0 clamp(18px, 2.4vw, 26px);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(15px, 1.6vw, 17px);
+    line-height: 1.5;
+    color: var(--wine);
+}
+
+/* the photographs, as circles. A circle is a preview: tapping opens the whole
+   frame, uncropped. */
 .pf-grid {
-    margin-top: clamp(26px, 3.6vw, 40px);
-    columns: 2;
-    column-gap: clamp(16px, 2.2vw, 24px);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(18px, 2.6vw, 30px) var(--gap);
 }
 
-.pf-fig {
-    break-inside: avoid;
-    margin: 0 0 clamp(16px, 2.2vw, 24px);
-    padding: 10px;
-    background: linear-gradient(180deg, var(--panel-2), var(--panel));
-    border: 1px solid var(--line-soft);
-    transition: border-color 0.4s ease;
-}
+.pf-fig { margin: 0; text-align: center; }
 
 .pf-shot {
     display: block;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--line);
+    border-radius: 50%;
     overflow: hidden;
-    padding: 0;
-    border: 0;
-    background: none;
+    background: var(--panel-2);
     cursor: zoom-in;
 }
 
 .pf-shot img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     transform: scale(1);
-    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @media (hover: hover) {
-    .pf-fig:hover { border-color: var(--line); }
-    .pf-fig:hover .pf-shot img { transform: scale(1.02); }
+    .pf-shot:hover img { transform: scale(1.05); }
 }
 
 .pf-cap {
-    margin: 0;
-    padding: 11px 2px 3px;
+    margin: 12px auto 0;
+    max-width: 26ch;
     font-size: 11.5px;
-    line-height: 1.55;
-    letter-spacing: 0.02em;
-    color: var(--cream-2);
-    border-top: 1px solid var(--line-soft);
-    margin-top: 10px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    color: var(--ink-2);
 }
 
-/* A closing photograph sits at column width, never stretched across the page. */
-.pf-wide { margin-top: clamp(4px, 0.8vw, 10px); }
-.pf-center { margin: clamp(4px, 0.8vw, 10px) auto 0; width: calc(50% - 12px); }
+/* a closing photograph sits at one column width, centred */
+.pf-wide,
+.pf-center {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(18px, 2.6vw, 30px);
+}
+
+.pf-wide > .pf-fig,
+.pf-center > .pf-fig { width: 23.5%; }
 
 /* ---------- contact ---------- */
 
 .pf-contact {
     list-style: none;
-    margin: clamp(26px, 3.6vw, 38px) 0 0;
+    margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
+    max-width: 620px;
 }
 
 .pf-contact li {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 18px;
+    gap: 4px 20px;
     padding: 14px 0;
     border-top: 1px solid var(--line-soft);
 }
@@ -289,7 +388,7 @@ h2 {
 
 .pf-contact .pf-k {
     min-width: 112px;
-    color: var(--cream-3);
+    color: var(--ink-3);
     font-size: 10.5px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -297,22 +396,71 @@ h2 {
 }
 
 .pf-contact a {
-    color: var(--gold);
+    color: var(--wine);
     text-decoration: none;
-    border-bottom: 1px solid transparent;
+    border-bottom: 1px solid rgba(90, 18, 32, 0.28);
     transition: border-color 0.25s ease, color 0.25s ease;
 }
 
-.pf-contact a:hover { color: var(--gold-bright); border-bottom-color: var(--gold); }
+.pf-contact a:hover { border-bottom-color: var(--wine); }
 
 .pf-closing {
-    margin: clamp(56px, 8vw, 88px) 0 0;
+    margin: clamp(46px, 6vw, 72px) 0 0;
     padding-top: clamp(22px, 3vw, 30px);
     border-top: 1px solid var(--line-soft);
-    color: var(--cream-3);
+    color: var(--ink-3);
     font-size: 12px;
     letter-spacing: 0.04em;
 }
+
+/* ---------- the whole frame ---------- */
+
+.pf-light {
+    max-width: min(94vw, 1200px);
+    max-height: 92vh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--cream);
+}
+
+.pf-light::backdrop { background: #2a0610; }
+
+.pf-light-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(94vw, 1200px);
+    max-height: 78vh;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.pf-light-cap {
+    margin: 14px 0 0;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: rgba(244, 236, 224, 0.78);
+}
+
+.pf-light-close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    padding: 9px 14px;
+    border: 1px solid rgba(244, 236, 224, 0.45);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--cream);
+    font-family: var(--font-text);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.pf-light-close:hover { border-color: var(--cream); }
 
 /* ---------- motion ----------
    The .js class is only set when scripting and motion are both available, so
@@ -320,23 +468,30 @@ h2 {
 
 .js .pf-reveal {
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-                transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform: translateY(14px);
+    transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+                transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .js .pf-reveal.is-in { opacity: 1; transform: none; }
 
-.js .pf-grid > .pf-fig:nth-child(2) { transition-delay: 0.06s; }
-.js .pf-grid > .pf-fig:nth-child(3) { transition-delay: 0.12s; }
-.js .pf-grid > .pf-fig:nth-child(4) { transition-delay: 0.18s; }
-.js .pf-grid > .pf-fig:nth-child(5) { transition-delay: 0.24s; }
+@media (prefers-reduced-motion: no-preference) {
+    .pf-group[open] > .pf-body {
+        animation: pf-open 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    @keyframes pf-open {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: none; }
+    }
+}
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .pf-reveal { opacity: 1; transform: none; transition: none; }
     .pf-shot img { transition: none; }
-    .pf-fig:hover .pf-shot img { transform: none; }
+    .pf-shot:hover img { transform: none; }
+    .pf-tile-mark { transition: none; }
 }
 
 /* ---------- small screens ---------- */
@@ -347,8 +502,11 @@ h2 {
         -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
         mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
     }
-    .pf-grid { columns: 1; }
-    .pf-center { width: 100%; }
+    .pf-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pf-wide > .pf-fig,
+    .pf-center > .pf-fig { width: 47%; }
     .pf-quote p { max-width: 15em; }
     .pf-contact .pf-k { min-width: 92px; }
+    .pf-tile { min-height: 132px; gap: 9px; }
 }

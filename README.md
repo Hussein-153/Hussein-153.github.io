@@ -37,17 +37,39 @@ Instagram or Facebook. The `og:title` and `og:description` tags in the `<head>` 
 
 ## Colours and type
 
-The block at the top of `style.css` marked `:root` holds `--gold`, `--cream`,
-`--page` (the burgundy ground) and the two font families.
+The block at the top of `style.css` marked `:root` holds the palette: `--page`
+(the beige ground), `--panel` and `--panel-2` (the tile and panel fills),
+`--ink` and `--wine` (the burgundy type and bars), and the two font families.
+Change a value there and it changes everywhere it is used.
+
+## The series tiles
+
+Under the intro, each series is a tile with a drawn icon, a number and a name.
+Tapping a tile opens that series and shows its photographs; tapping it again
+closes it. The tiles are built from plain `<details>` and `<summary>` elements,
+so they open and close with scripting turned off, and a keyboard can reach them.
+
+To add a series, copy one whole `<details class="pf-group" id="...">` block,
+give it a new `id`, change the icon in its `<svg>`, the number, the name, and
+the one-line note in `<p class="pf-lead">`, then put its photographs inside its
+`<div class="pf-grid">`. Add a matching link in `<nav class="pf-nav">` so the
+top menu still points at it.
+
+## The photographs are circles, the frame is not
+
+Each photograph is shown as a circle, but a circle crops the picture, so it is
+only ever a preview. Tapping a circle opens the whole photograph, uncropped, in
+a dark overlay with its caption; the Close button or a tap on the dark area
+takes it away. With scripting off the circle is a plain link that opens the
+image file itself, so the full frame is always reachable.
 
 ## The series menu
 
-The bar under the intro is the series menu. Each link points at a section's
-`id` (`#places`, `#sea` and so on), so it works with scripting turned off too.
-Adding a series means adding a section with an `id` and a matching link in the
-`<nav class="pf-nav">` block.
+The bar above the tiles is the series menu. Each link points at a section's
+`id` (`#places`, `#sea` and so on), opens that series and scrolls to it, and it
+works with scripting turned off too.
 
 Motion lives at the end of `index.html` and in the `motion` block of
 `style.css`. Photographs and section headings carry the class `pf-reveal`; they
-ease in as they arrive, and the menu underlines whichever series is on screen.
+ease in as they arrive, and the menu underlines whichever series is open.
 Anyone whose device asks for reduced motion gets the page with no movement.
