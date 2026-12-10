@@ -37,17 +37,26 @@ Instagram or Facebook. The `og:title` and `og:description` tags in the `<head>` 
 
 ## Colours and type
 
-The block at the top of `style.css` marked `:root` holds the palette: `--page`
-(the beige ground), `--panel` and `--panel-2` (the tile and panel fills),
-`--ink` and `--wine` (the burgundy type and bars), and the two font families.
-Change a value there and it changes everywhere it is used.
+The block at the top of `style.css` marked `:root` holds the palette: `--sand`
+and `--sand-light` (the cream bands), `--wine` and `--wine-deep` (the burgundy
+bands), `--ink` and `--body` (the type on cream), `--cream` (the type on
+burgundy), and the two font families. Change a value there and it changes
+everywhere it is used.
+
+## The bands
+
+The page is a stack of full-width bands. The opening band and the tiles are
+cream; a series you open, and Contact, become burgundy bands that run to the
+edges of the window. That alternation is what gives the page its rhythm, so
+keep a cream band between two burgundy ones.
 
 ## The series tiles
 
-Under the intro, each series is a tile with a drawn icon, a number and a name.
-Tapping a tile opens that series and shows its photographs; tapping it again
-closes it. The tiles are built from plain `<details>` and `<summary>` elements,
-so they open and close with scripting turned off, and a keyboard can reach them.
+Under the intro, each series is a drawn icon in a hairline circle, with the
+series name in serif and its number underneath. Tapping a tile opens that
+series as a burgundy band with its photographs; tapping the cross closes it.
+The tiles are built from plain `<details>` and `<summary>` elements, so they
+open and close with scripting turned off, and a keyboard can reach them.
 
 To add a series, copy one whole `<details class="pf-group" id="...">` block,
 give it a new `id`, change the icon in its `<svg>`, the number, the name, and
@@ -63,6 +72,9 @@ a dark overlay with its caption; the Close button or a tap on the dark area
 takes it away. With scripting off the circle is a plain link that opens the
 image file itself, so the full frame is always reachable.
 
+The contact links are pills for the same reason: they are the actions on that
+band. The one row that is not an action, "Based in", stays plain text.
+
 ## The series menu
 
 The bar above the tiles is the series menu. Each link points at a section's
@@ -71,5 +83,6 @@ works with scripting turned off too.
 
 Motion lives at the end of `index.html` and in the `motion` block of
 `style.css`. Photographs and section headings carry the class `pf-reveal`; they
-ease in as they arrive, and the menu underlines whichever series is open.
-Anyone whose device asks for reduced motion gets the page with no movement.
+ease in as they arrive, and the menu underlines whichever series is open. On a
+phone the text menu is hidden and the tiles are the only menu. Anyone whose
+device asks for reduced motion gets the page with no movement.

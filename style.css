@@ -1,26 +1,37 @@
 /* Hussein Khaled - photography portfolio.
-   Beige ground, burgundy type. Plain CSS, no framework, no build step.
+   Cream bands and burgundy bands, alternating. Serif display, drawn icons,
+   photographs as circles. Plain CSS, no framework, no build step.
    Edit the palette in :root, edit the words and photographs in index.html. */
 
 :root {
-    /* warm beige, taken from the cover artwork's paper */
-    --page: #f4ece0;
-    --panel: #ece0cd;
-    --panel-2: #e2d3bc;
-    /* burgundy, taken from the same artwork's ground */
-    --ink: #3b0a14;
-    --ink-2: rgba(59, 10, 20, 0.72);
-    --ink-3: rgba(59, 10, 20, 0.48);
-    --line: rgba(59, 10, 20, 0.24);
-    --line-soft: rgba(59, 10, 20, 0.13);
-    --wine: #5a1220;
-    --wine-deep: #400d18;
-    --cream: #f4ece0;
+    /* warm sand, taken from the reference's cream bands */
+    --sand: #f2d8ba;
+    --sand-light: #fae3c7;
+    --sand-deep: #e9cbaa;
+    --sand-edge: #e2c09d;
+    /* burgundy, taken from the reference's dark bands */
+    --wine: #5d141f;
+    --wine-deep: #4a0f18;
+    /* type */
+    --ink: #3d0f18;
+    --body: #553622;
+    --body-soft: rgba(85, 54, 34, 0.72);
+    --body-faint: rgba(85, 54, 34, 0.5);
+    --cream: #f7e0c3;
+    --cream-soft: rgba(247, 224, 195, 0.76);
+    --cream-faint: rgba(247, 224, 195, 0.45);
+    /* hairlines */
+    --line: rgba(93, 20, 31, 0.26);
+    --line-soft: rgba(93, 20, 31, 0.14);
+    --line-cream: rgba(247, 224, 195, 0.3);
+    /* rhythm */
+    --content: 1120px;
+    --pad: clamp(20px, 5vw, 56px);
+    --band-y: clamp(52px, 7.4vw, 104px);
+    --gap: clamp(14px, 2vw, 26px);
+    --nav-h: 53px;
     --font-text: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
     --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
-    --pad: clamp(20px, 5vw, 56px);
-    --nav-h: 51px;
-    --gap: clamp(12px, 1.8vw, 22px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -28,13 +39,16 @@
 html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* the burgundy bands run past the content column to the window edges; this
+       keeps the sliver a scrollbar takes from becoming a sideways scroll */
+    overflow-x: clip;
 }
 
 body {
     margin: 0;
-    background-color: var(--page);
-    background-image: radial-gradient(900px 520px at 50% -6%, #fbf6ee 0%, rgba(251, 246, 238, 0) 62%);
-    color: var(--ink);
+    overflow-x: clip;
+    background: var(--sand);
+    color: var(--body);
     font-family: var(--font-text);
     font-weight: 400;
     font-size: 15px;
@@ -44,20 +58,43 @@ body {
     text-rendering: optimizeLegibility;
 }
 
-.pf-card {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: clamp(28px, 5vw, 62px) var(--pad) clamp(48px, 7vw, 88px);
+/* ---------- the bands ----------
+   The page is a stack of full-width horizontal bands: sand, then burgundy for
+   whatever series is open. That alternation is the structure. */
+
+.pf-page { display: block; }
+
+.pf-band { padding-block: var(--band-y); }
+
+/* the opening band closes up a little sooner so the first row of tiles is
+   already in view on a laptop */
+.pf-band--head { padding-block: var(--band-y) clamp(30px, 4vw, 52px); }
+
+.pf-band--sand {
+    background: var(--sand);
+    background-image: radial-gradient(1100px 620px at 50% -8%, var(--sand-light) 0%, rgba(250, 227, 199, 0) 62%);
+    color: var(--body);
 }
 
-/* ---------- opening ---------- */
+.pf-band--wine {
+    background: var(--wine);
+    color: var(--cream);
+}
+
+.pf-inner {
+    max-width: var(--content);
+    margin-inline: auto;
+    padding-inline: var(--pad);
+}
+
+/* ---------- the opening band ---------- */
 
 h1 {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(46px, 9.2vw, 84px);
-    line-height: 1;
+    font-size: clamp(46px, 9vw, 92px);
+    line-height: 0.98;
     letter-spacing: -0.02em;
     color: var(--ink);
 }
@@ -79,19 +116,20 @@ h1 {
     height: 1px;
     flex: 1 1 auto;
     min-width: 0;
-    background: linear-gradient(90deg, rgba(90, 18, 32, 0), var(--line));
+    background: linear-gradient(90deg, rgba(93, 20, 31, 0), var(--line));
 }
 
-.pf-fact::after { background: linear-gradient(270deg, rgba(90, 18, 32, 0), var(--line)); }
+.pf-fact::after { background: linear-gradient(270deg, rgba(93, 20, 31, 0), var(--line)); }
 
 .pf-intro {
-    margin: clamp(20px, 2.8vw, 26px) 0 0;
+    margin: clamp(22px, 3vw, 30px) 0 0;
     max-width: 58ch;
-    color: var(--ink-2);
+    font-size: clamp(15px, 1.2vw, 16.5px);
+    color: var(--body);
 }
 
 .pf-quote {
-    margin: clamp(32px, 4.2vw, 46px) 0 0;
+    margin: clamp(34px, 4.6vw, 54px) 0 0;
     padding: 0;
     border: 0;
 }
@@ -101,9 +139,9 @@ h1 {
     display: block;
     width: 54px;
     height: 1px;
-    margin-bottom: clamp(18px, 2.4vw, 24px);
+    margin-bottom: clamp(20px, 2.6vw, 26px);
     background: var(--wine);
-    opacity: 0.8;
+    opacity: 0.75;
 }
 
 .pf-quote p {
@@ -112,18 +150,18 @@ h1 {
     font-family: var(--font-display);
     font-style: italic;
     font-weight: 400;
-    font-size: clamp(23px, 3.4vw, 32px);
-    line-height: 1.34;
+    font-size: clamp(24px, 3.6vw, 38px);
+    line-height: 1.3;
     letter-spacing: -0.01em;
     color: var(--wine);
 }
 
 .pf-avail {
-    margin: clamp(24px, 3.2vw, 34px) 0 0;
+    margin: clamp(26px, 3.4vw, 38px) 0 0;
     max-width: 58ch;
 }
 
-.pf-avail p { margin: 0; color: var(--ink-2); }
+.pf-avail p { margin: 0; color: var(--body-soft); }
 
 /* ---------- the menu ---------- */
 
@@ -131,16 +169,17 @@ h1 {
     position: sticky;
     top: 0;
     z-index: 30;
-    margin: clamp(28px, 4vw, 44px) calc(var(--pad) * -1) 0;
-    padding: 0 var(--pad);
-    background: rgba(244, 236, 224, 0.92);
+    background: rgba(242, 216, 186, 0.94);
     -webkit-backdrop-filter: blur(14px) saturate(1.05);
     backdrop-filter: blur(14px) saturate(1.05);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
 }
 
 .pf-nav-inner {
+    max-width: var(--content);
+    margin-inline: auto;
+    padding-inline: var(--pad);
     display: flex;
     gap: clamp(16px, 2.6vw, 32px);
     overflow-x: auto;
@@ -158,7 +197,7 @@ h1 {
     font-size: 10.5px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--ink-2);
+    color: var(--body-soft);
     text-decoration: none;
     white-space: nowrap;
     border-bottom: 1px solid transparent;
@@ -177,26 +216,40 @@ h1 {
     outline-offset: -3px;
 }
 
-/* ---------- the eight tiles ---------- */
+/* ---------- the eight tiles ----------
+   A tile is a drawn icon inside a hairline circle, the series name in serif,
+   and its number underneath. Tapping it opens the series as a burgundy band. */
 
+/* the small label over the tiles */
+.pf-index-label {
+    max-width: calc(var(--content) + var(--pad) * 2);
+    margin: 0 auto;
+    padding: clamp(36px, 4.6vw, 64px) var(--pad) 0;
+    text-align: center;
+    font-size: 10.5px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--body-faint);
+}
+
+/* flex, not grid: a row that is one tile short then closes up instead of
+   leaving a hole where the open band used to be */
 .pf-index {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(10px, 1.4vw, 16px);
-    margin-top: clamp(24px, 3.4vw, 40px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(30px, 4.4vw, 58px) var(--gap);
+    align-items: flex-start;
+    max-width: calc(var(--content) + var(--pad) * 2);
+    margin-inline: auto;
+    padding-inline: var(--pad);
+    padding-block: clamp(20px, 2.6vw, 32px) 0;
 }
 
 .pf-group {
-    border: 1px solid var(--line);
-    background: var(--panel);
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-    scroll-margin-top: calc(var(--nav-h) + 20px);
-}
-
-.pf-group[open] {
-    grid-column: 1 / -1;
-    background: transparent;
-    border-color: var(--line);
+    flex: 0 0 calc((100% - 3 * var(--gap)) / 4);
+    border: 0;
+    background: none;
+    scroll-margin-top: calc(var(--nav-h) + 16px);
 }
 
 .pf-tile {
@@ -204,61 +257,128 @@ h1 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 11px;
-    padding: clamp(20px, 2.6vw, 30px) 16px;
-    min-height: clamp(148px, 15vw, 194px);
+    gap: clamp(12px, 1.4vw, 16px);
+    padding: 0;
     list-style: none;
     cursor: pointer;
     color: var(--wine);
-    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .pf-tile::-webkit-details-marker { display: none; }
 
-.pf-tile:focus-visible {
-    outline: 2px solid var(--wine);
-    outline-offset: -3px;
-}
-
 .pf-tile-icon {
-    display: block;
-    width: clamp(34px, 3.4vw, 44px);
+    order: 1;
+    display: grid;
+    place-items: center;
+    width: clamp(104px, 11.4vw, 152px);
+    aspect-ratio: 1 / 1;
+    border: 1px solid rgba(93, 20, 31, 0.42);
+    border-radius: 50%;
+    color: var(--wine);
+    transition: background-color 0.35s ease, color 0.35s ease,
+                border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .pf-tile-icon svg {
     display: block;
-    width: 100%;
+    width: 38%;
     height: auto;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.5;
+    stroke-width: 1.4;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
+.pf-tile-name {
+    order: 2;
+    font-family: var(--font-display);
+    font-size: clamp(17px, 1.9vw, 22px);
+    line-height: 1.15;
+    color: var(--ink);
+    transition: color 0.3s ease;
+}
+
 .pf-tile-num {
+    order: 3;
     font-size: 10px;
-    letter-spacing: 0.24em;
-    color: var(--ink-3);
+    letter-spacing: 0.26em;
+    color: var(--body-faint);
 }
 
 .pf-tile-num:empty { display: none; }
 
-.pf-tile-name {
-    font-family: var(--font-display);
-    font-size: clamp(18px, 2.1vw, 22px);
-    line-height: 1.1;
-    color: var(--ink);
+.pf-tile-mark { display: none; }
+
+.pf-tile:focus-visible { outline: none; }
+
+.pf-tile:focus-visible .pf-tile-icon {
+    outline: 1px solid var(--wine);
+    outline-offset: 4px;
 }
 
-.pf-tile-mark {
+/* the ring darkens and thickens a touch, and the circle fills, so it reads as
+   something you press */
+.pf-group:not([open]) > .pf-tile:hover .pf-tile-icon,
+.pf-group:not([open]) > .pf-tile:focus-visible .pf-tile-icon {
+    border-color: var(--wine);
+    box-shadow: 0 0 0 1px var(--wine);
+}
+
+@media (hover: hover) {
+    .pf-group:not([open]) > .pf-tile:hover .pf-tile-icon {
+        background: var(--wine);
+        color: var(--cream);
+    }
+    .pf-group:not([open]) > .pf-tile:hover .pf-tile-name { color: var(--wine); }
+}
+
+/* ---------- an open series, as a burgundy band ----------
+   The band runs to the window edges. 50% here is the width of the column the
+   tile sits in, 50vw is half the window, so the two together are exactly the
+   distance from that column to the edge - no magic numbers. */
+
+.pf-group[open] {
+    flex: 0 0 auto;
+    width: calc(100% + 2 * (50vw - 50%));
+    margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - 50%);
+    padding-block: clamp(34px, 5vw, 68px);
+    background: var(--wine);
+    color: var(--cream);
+}
+
+.pf-group[open] > .pf-tile {
+    gap: clamp(6px, 0.9vw, 10px);
+    padding: 0 0 clamp(24px, 3.4vw, 40px);
+    text-align: center;
+}
+
+.pf-group[open] > .pf-tile .pf-tile-icon { display: none; }
+
+.pf-group[open] > .pf-tile .pf-tile-name {
+    order: 1;
+    font-size: clamp(30px, 4.4vw, 54px);
+    line-height: 1.05;
+    color: var(--cream);
+}
+
+.pf-group[open] > .pf-tile .pf-tile-num {
+    order: 0;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--cream-faint);
+}
+
+.pf-group[open] > .pf-tile .pf-tile-mark {
+    display: block;
     position: absolute;
-    top: 13px;
-    right: 13px;
-    width: 11px;
-    height: 11px;
-    color: var(--ink-3);
+    top: 8px;
+    right: 0;
+    width: 13px;
+    height: 13px;
+    color: var(--cream-soft);
+    transform: rotate(45deg);
     transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s ease;
 }
 
@@ -269,47 +389,24 @@ h1 {
     background: currentColor;
 }
 
-.pf-tile-mark::before { left: 0; top: 5px; width: 11px; height: 1px; }
-.pf-tile-mark::after { top: 0; left: 5px; width: 1px; height: 11px; }
+.pf-tile-mark::before { left: 0; top: 6px; width: 13px; height: 1px; }
+.pf-tile-mark::after { top: 0; left: 6px; width: 1px; height: 13px; }
 
 @media (hover: hover) {
-    .pf-group:not([open]) > .pf-tile:hover { background: var(--panel-2); }
+    .pf-group[open] > .pf-tile:hover .pf-tile-mark { color: var(--cream); }
 }
 
-/* the tile becomes a header once its series is open */
-.pf-group[open] > .pf-tile {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 14px;
-    min-height: 0;
-    padding: 15px clamp(16px, 2vw, 22px);
-    background: var(--wine-deep);
-    color: var(--cream);
-}
-
-.pf-group[open] > .pf-tile .pf-tile-icon { width: 26px; }
-.pf-group[open] > .pf-tile .pf-tile-name { color: var(--cream); font-size: clamp(19px, 2vw, 22px); }
-.pf-group[open] > .pf-tile .pf-tile-num { color: rgba(244, 236, 224, 0.55); }
-
-.pf-group[open] > .pf-tile .pf-tile-mark {
-    top: 50%;
-    color: rgba(244, 236, 224, 0.75);
-    transform: translateY(-50%) rotate(45deg);
-}
-
-/* ---------- what a tile opens ---------- */
-
-.pf-body {
-    padding: clamp(20px, 2.6vw, 30px) clamp(14px, 2.2vw, 26px) clamp(22px, 3vw, 34px);
-}
+.pf-body { padding: 0; }
 
 .pf-lead {
-    margin: 0 0 clamp(18px, 2.4vw, 26px);
+    margin: 0 auto clamp(26px, 3.6vw, 44px);
+    max-width: 46ch;
+    text-align: center;
     font-family: var(--font-display);
     font-style: italic;
-    font-size: clamp(15px, 1.6vw, 17px);
+    font-size: clamp(15px, 1.6vw, 18px);
     line-height: 1.5;
-    color: var(--wine);
+    color: var(--cream-soft);
 }
 
 /* the photographs, as circles. A circle is a preview: tapping opens the whole
@@ -317,7 +414,7 @@ h1 {
 .pf-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(18px, 2.6vw, 30px) var(--gap);
+    gap: clamp(22px, 3.2vw, 42px) var(--gap);
 }
 
 .pf-fig { margin: 0; text-align: center; }
@@ -325,10 +422,10 @@ h1 {
 .pf-shot {
     display: block;
     aspect-ratio: 1 / 1;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-cream);
     border-radius: 50%;
     overflow: hidden;
-    background: var(--panel-2);
+    background: rgba(247, 224, 195, 0.08);
     cursor: zoom-in;
 }
 
@@ -346,12 +443,12 @@ h1 {
 }
 
 .pf-cap {
-    margin: 12px auto 0;
+    margin: 14px auto 0;
     max-width: 26ch;
-    font-size: 11.5px;
-    line-height: 1.5;
-    letter-spacing: 0.01em;
-    color: var(--ink-2);
+    font-family: var(--font-display);
+    font-size: clamp(14px, 1.4vw, 16.5px);
+    line-height: 1.4;
+    color: var(--cream);
 }
 
 /* a closing photograph sits at one column width, centred */
@@ -359,7 +456,7 @@ h1 {
 .pf-center {
     display: flex;
     justify-content: center;
-    margin-top: clamp(18px, 2.6vw, 30px);
+    margin-top: clamp(22px, 3vw, 38px);
 }
 
 .pf-wide > .pf-fig,
@@ -369,48 +466,70 @@ h1 {
 
 .pf-contact {
     list-style: none;
-    margin: 0;
+    margin: 0 auto;
     padding: 0;
+    max-width: 720px;
     display: flex;
     flex-direction: column;
-    max-width: 620px;
 }
 
 .pf-contact li {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 4px 20px;
-    padding: 14px 0;
-    border-top: 1px solid var(--line-soft);
+    gap: 10px 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line-cream);
 }
 
-.pf-contact li:last-child { border-bottom: 1px solid var(--line-soft); }
+.pf-contact li:last-child { border-bottom: 1px solid var(--line-cream); }
 
 .pf-contact .pf-k {
-    min-width: 112px;
-    color: var(--ink-3);
+    color: var(--cream-faint);
     font-size: 10.5px;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    line-height: 1.9;
 }
 
 .pf-contact a {
+    display: inline-block;
+    padding: 9px 24px 10px;
+    border-radius: 999px;
+    background: var(--cream);
     color: var(--wine);
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
     text-decoration: none;
-    border-bottom: 1px solid rgba(90, 18, 32, 0.28);
-    transition: border-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.pf-contact a:hover { border-bottom-color: var(--wine); }
+.pf-contact a:hover {
+    background: var(--sand-light);
+    color: var(--wine-deep);
+}
+
+.pf-contact a:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 3px;
+}
+
+.pf-contact li > span:not(.pf-k) {
+    color: var(--cream-soft);
+    font-size: 14px;
+}
+
+/* ---------- the closing band ---------- */
+
+.pf-band--end { padding-block: clamp(36px, 5vw, 64px); }
 
 .pf-closing {
-    margin: clamp(46px, 6vw, 72px) 0 0;
-    padding-top: clamp(22px, 3vw, 30px);
+    margin: 0;
+    padding-top: clamp(18px, 2.4vw, 26px);
     border-top: 1px solid var(--line-soft);
-    color: var(--ink-3);
+    color: var(--body-faint);
     font-size: 12px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
 }
 
 /* ---------- the whole frame ---------- */
@@ -424,7 +543,7 @@ h1 {
     color: var(--cream);
 }
 
-.pf-light::backdrop { background: #2a0610; }
+.pf-light::backdrop { background: #32090f; }
 
 .pf-light-img {
     display: block;
@@ -437,20 +556,20 @@ h1 {
 }
 
 .pf-light-cap {
-    margin: 14px 0 0;
+    margin: 16px 0 0;
     text-align: center;
     font-size: 12px;
-    letter-spacing: 0.06em;
-    color: rgba(244, 236, 224, 0.78);
+    letter-spacing: 0.08em;
+    color: var(--cream-soft);
 }
 
 .pf-light-close {
     position: fixed;
     top: 16px;
     right: 16px;
-    padding: 9px 14px;
-    border: 1px solid rgba(244, 236, 224, 0.45);
-    border-radius: 2px;
+    padding: 10px 22px;
+    border: 1px solid var(--line-cream);
+    border-radius: 999px;
     background: transparent;
     color: var(--cream);
     font-family: var(--font-text);
@@ -460,7 +579,10 @@ h1 {
     cursor: pointer;
 }
 
-.pf-light-close:hover { border-color: var(--cream); }
+.pf-light-close:hover {
+    border-color: var(--cream);
+    background: rgba(247, 224, 195, 0.1);
+}
 
 /* ---------- motion ----------
    The .js class is only set when scripting and motion are both available, so
@@ -492,6 +614,7 @@ h1 {
     .pf-shot img { transition: none; }
     .pf-shot:hover img { transform: none; }
     .pf-tile-mark { transition: none; }
+    .pf-group[open] > .pf-body { animation: none; }
 }
 
 /* ---------- small screens ---------- */
@@ -499,11 +622,13 @@ h1 {
 @media (max-width: 760px) {
     /* on a phone the tiles are the menu, so the text strip is not shown */
     .pf-nav { display: none; }
-    .pf-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pf-group { flex: 0 0 calc((100% - var(--gap)) / 2); }
     .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pf-wide > .pf-fig,
     .pf-center > .pf-fig { width: 47%; }
     .pf-quote p { max-width: 15em; }
-    .pf-contact .pf-k { min-width: 92px; }
-    .pf-tile { min-height: 132px; gap: 9px; }
+    .pf-tile-icon { width: clamp(92px, 26vw, 128px); }
+    .pf-group[open] > .pf-tile .pf-tile-mark { top: 0; }
+    .pf-contact li { justify-content: flex-start; }
+    .pf-contact a { padding: 8px 18px 9px; }
 }
