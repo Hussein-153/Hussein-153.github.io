@@ -12,7 +12,7 @@ No build step, no framework, no dependencies. Open a file, change a line, save.
 | `index.html` | Every word on the page, the order of the photographs, the series tiles, the small script at the end that opens a series and runs the reveal |
 | `style.css` | All the styling. The palette, the type, the band rhythm, the vine on the burgundy, the layout at each width |
 | `engrave.svg` | The carved vine that sits on the burgundy bands. One tile, repeated. See "The carved vine" below |
-| `images/` | The 34 photographs, plus `og.jpg`, the picture that shows when the link is shared |
+| `images/` | The 44 photographs, plus `og.jpg`, the picture that shows when the link is shared |
 | `README.md` | This file |
 
 ## How to publish
