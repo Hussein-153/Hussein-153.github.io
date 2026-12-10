@@ -5,25 +5,25 @@
 
 :root {
     /* warm sand, taken from the reference's cream bands */
-    --sand: #f2d8ba;
-    --sand-light: #fae3c7;
-    --sand-deep: #e9cbaa;
-    --sand-edge: #e2c09d;
+    --sand: #f8ecdd;
+    --sand-light: #fdf6ec;
+    --sand-deep: #f1e1cc;
+    --sand-edge: #eddcc5;
     /* burgundy, taken from the reference's dark bands */
-    --wine: #5d141f;
-    --wine-deep: #4a0f18;
+    --wine: #460d16;
+    --wine-deep: #360a11;
     /* type */
-    --ink: #3d0f18;
-    --body: #553622;
-    --body-soft: rgba(85, 54, 34, 0.72);
-    --body-faint: rgba(85, 54, 34, 0.5);
-    --cream: #f7e0c3;
-    --cream-soft: rgba(247, 224, 195, 0.76);
-    --cream-faint: rgba(247, 224, 195, 0.45);
+    --ink: #380b13;
+    --body: #4f3222;
+    --body-soft: rgba(79, 50, 34, 0.78);
+    --body-faint: rgba(79, 50, 34, 0.72);
+    --cream: #f8ecdd;
+    --cream-soft: rgba(248, 236, 221, 0.8);
+    --cream-faint: rgba(248, 236, 221, 0.58);
     /* hairlines */
-    --line: rgba(93, 20, 31, 0.26);
-    --line-soft: rgba(93, 20, 31, 0.14);
-    --line-cream: rgba(247, 224, 195, 0.3);
+    --line: rgba(70, 13, 22, 0.26);
+    --line-soft: rgba(70, 13, 22, 0.14);
+    --line-cream: rgba(248, 236, 221, 0.28);
     /* rhythm */
     --content: 1120px;
     --pad: clamp(20px, 5vw, 56px);
@@ -72,7 +72,7 @@ body {
 
 .pf-band--sand {
     background: var(--sand);
-    background-image: radial-gradient(1100px 620px at 50% -8%, var(--sand-light) 0%, rgba(250, 227, 199, 0) 62%);
+    background-image: radial-gradient(1100px 620px at 50% -8%, var(--sand-light) 0%, rgba(253, 246, 236, 0) 62%);
     color: var(--body);
 }
 
@@ -116,10 +116,10 @@ h1 {
     height: 1px;
     flex: 1 1 auto;
     min-width: 0;
-    background: linear-gradient(90deg, rgba(93, 20, 31, 0), var(--line));
+    background: linear-gradient(90deg, rgba(70, 13, 22, 0), var(--line));
 }
 
-.pf-fact::after { background: linear-gradient(270deg, rgba(93, 20, 31, 0), var(--line)); }
+.pf-fact::after { background: linear-gradient(270deg, rgba(70, 13, 22, 0), var(--line)); }
 
 .pf-intro {
     margin: clamp(22px, 3vw, 30px) 0 0;
@@ -169,7 +169,7 @@ h1 {
     position: sticky;
     top: 0;
     z-index: 30;
-    background: rgba(242, 216, 186, 0.94);
+    background: rgba(248, 236, 221, 0.94);
     -webkit-backdrop-filter: blur(14px) saturate(1.05);
     backdrop-filter: blur(14px) saturate(1.05);
     border-top: 1px solid var(--line-soft);
@@ -272,7 +272,7 @@ h1 {
     place-items: center;
     width: clamp(104px, 11.4vw, 152px);
     aspect-ratio: 1 / 1;
-    border: 1px solid rgba(93, 20, 31, 0.42);
+    border: 1px solid rgba(70, 13, 22, 0.42);
     border-radius: 50%;
     color: var(--wine);
     transition: background-color 0.35s ease, color 0.35s ease,
@@ -425,7 +425,7 @@ h1 {
     border: 1px solid var(--line-cream);
     border-radius: 50%;
     overflow: hidden;
-    background: rgba(247, 224, 195, 0.08);
+    background: rgba(248, 236, 221, 0.08);
     cursor: zoom-in;
 }
 
@@ -543,7 +543,7 @@ h1 {
     color: var(--cream);
 }
 
-.pf-light::backdrop { background: #32090f; }
+.pf-light::backdrop { background: #2a080e; }
 
 .pf-light-img {
     display: block;
@@ -581,7 +581,7 @@ h1 {
 
 .pf-light-close:hover {
     border-color: var(--cream);
-    background: rgba(247, 224, 195, 0.1);
+    background: rgba(248, 236, 221, 0.1);
 }
 
 /* ---------- motion ----------
