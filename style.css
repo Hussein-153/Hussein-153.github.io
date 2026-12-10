@@ -338,8 +338,9 @@ h1 {
    tile sits in, 50vw is half the window, so the two together are exactly the
    distance from that column to the edge - no magic numbers.
 
-   The burgundy carries a faint engraved scroll (engrave.svg): one 240x200 tile
-   of our own vector acanthus, repeated. The cream bands stay clean. */
+   The burgundy carries a faint carved vine (engrave.svg): one 240x640 tile of
+   our own vector drawing, a climbing stem with flowers and leaves, repeated as
+   columns with quiet ground between them. The cream bands stay clean. */
 
 .pf-group[open] {
     flex: 0 0 auto;
@@ -349,14 +350,14 @@ h1 {
     padding-block: clamp(34px, 5vw, 68px);
     background-color: var(--wine);
     background-image: url("engrave.svg");
-    background-size: 220px 183px;
+    background-size: 200px 533px;
     background-repeat: repeat;
     color: var(--cream);
 }
 
 @media (max-width: 620px) {
-    /* smaller on a phone so the scroll reads as texture, not as a vine */
-    .pf-group[open] { background-size: 120px 100px; }
+    /* smaller on a phone so one column still fits the screen with its ground */
+    .pf-group[open] { background-size: 170px 453px; }
 }
 
 .pf-group[open] > .pf-tile {
