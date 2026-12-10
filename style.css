@@ -424,10 +424,14 @@ h1 {
 /* the photographs, as circles. A circle is a preview: tapping opens the whole
    frame, uncropped. */
 .pf-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: clamp(22px, 3.2vw, 42px) var(--gap);
 }
+
+/* four to a row, and a short last row stays centred like the closing rows */
+.pf-grid > .pf-fig { flex: 0 0 calc(25% - var(--gap) * 0.75); }
 
 .pf-fig { margin: 0; text-align: center; }
 
@@ -637,7 +641,7 @@ h1 {
     /* on a phone the tiles are the menu, so the text strip is not shown */
     .pf-nav { display: none; }
     .pf-group { flex: 0 0 calc((100% - var(--gap)) / 2); }
-    .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pf-grid > .pf-fig { flex: 0 0 calc(50% - var(--gap) * 0.5); }
     .pf-wide > .pf-fig,
     .pf-center > .pf-fig { width: 44%; }
     .pf-quote p { max-width: 15em; }
