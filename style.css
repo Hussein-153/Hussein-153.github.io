@@ -643,7 +643,7 @@ h1 {
     .pf-group { flex: 0 0 calc((100% - var(--gap)) / 2); }
     .pf-grid > .pf-fig { flex: 0 0 calc(50% - var(--gap) * 0.5); }
     .pf-wide > .pf-fig,
-    .pf-center > .pf-fig { width: 44%; }
+    .pf-center > .pf-fig { flex: 0 0 calc(50% - var(--gap) * 0.5); }
     .pf-quote p { max-width: 15em; }
     .pf-tile-icon { width: clamp(92px, 26vw, 128px); }
     .pf-group[open] > .pf-tile .pf-tile-mark { top: 0; }
