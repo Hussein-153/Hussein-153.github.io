@@ -1,0 +1,113 @@
+/* Hussein Khaled - photography portfolio.
+   Dark ground, muted gold. Plain CSS, no framework, no build step.
+   Edit colours in :root, edit the text and photos in index.html. */
+
+:root {
+    --gold: #c9a86a;
+    --ink: #f4f1ea;
+    --ink-2: rgba(244, 241, 234, 0.66);
+    --ink-3: rgba(244, 241, 234, 0.45);
+    --page: #0f0f0e;
+    --font-text: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; background: var(--page); }
+
+body {
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-weight: 350;
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: -0.14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.pf-card { max-width: 1040px; margin: 0 auto; padding: 36px; }
+
+h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.9px;
+}
+
+.pf-fact { margin: 24px 0 0; color: var(--ink-2); }
+
+.pf-intro { margin: 36px 0 0; max-width: 611px; }
+
+.pf-quote {
+    margin: 18px 0 2px;
+    padding: 1px 0 1px 18px;
+    border-left: 2px solid var(--gold);
+    max-width: 620px;
+}
+
+.pf-quote p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 19px;
+    line-height: 29px;
+    color: var(--gold);
+}
+
+.pf-avail { margin: 14px 0 0; max-width: 588px; }
+.pf-avail p { margin: 0; color: var(--ink-2); line-height: 23px; }
+
+.pf-group { margin-top: 48px; }
+
+h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.1;
+    letter-spacing: -0.525px;
+}
+
+.pf-note { margin: 24px 0 0; max-width: 611px; }
+
+/* Two columns that flow like a gallery wall. A series that sets rows="true"
+   pairs the photographs in fixed rows and centres the shorter one. */
+.pf-grid { margin-top: 24px; columns: 2; column-gap: 20px; }
+.pf-grid-single { columns: 1; }
+
+.pf-grid-rows {
+    columns: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 0;
+    align-items: center;
+}
+
+.pf-fig { break-inside: avoid; margin: 0 0 22px; }
+
+.pf-shot { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.pf-shot img { display: block; width: 100%; height: auto; }
+
+.pf-cap { margin-top: 9px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+
+/* A closing photograph is centred at column width, never stretched across the page. */
+.pf-center { margin: 0 auto; width: calc(50% - 10px); }
+
+.pf-contact { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.pf-contact li { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.pf-contact .pf-k { min-width: 92px; color: var(--ink-3); font-size: 12px; line-height: 22px; }
+.pf-contact a { color: var(--gold); text-decoration: none; }
+.pf-contact a:hover { text-decoration: underline; }
+
+.pf-closing { margin: 40px 0 0; color: var(--ink-3); }
+
+@media (max-width: 767px) {
+    .pf-card { padding: 20px; }
+    .pf-grid { columns: 1; }
+    .pf-grid-rows { grid-template-columns: 1fr; align-items: start; }
+    .pf-center { width: 100%; }
+}
