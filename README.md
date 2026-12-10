@@ -37,5 +37,17 @@ Instagram or Facebook. The `og:title` and `og:description` tags in the `<head>` 
 
 ## Colours and type
 
-The block at the top of `style.css` marked `:root` holds `--gold`, `--ink`,
-`--page` and the two font families.
+The block at the top of `style.css` marked `:root` holds `--gold`, `--cream`,
+`--page` (the burgundy ground) and the two font families.
+
+## The series menu
+
+The bar under the intro is the series menu. Each link points at a section's
+`id` (`#places`, `#sea` and so on), so it works with scripting turned off too.
+Adding a series means adding a section with an `id` and a matching link in the
+`<nav class="pf-nav">` block.
+
+Motion lives at the end of `index.html` and in the `motion` block of
+`style.css`. Photographs and section headings carry the class `pf-reveal`; they
+ease in as they arrive, and the menu underlines whichever series is on screen.
+Anyone whose device asks for reduced motion gets the page with no movement.
